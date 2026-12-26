@@ -737,3 +737,98 @@ path {
     display: none !important;
 }
 
+dialog {
+    margin: auto;
+    background-color: var(--bg-page);
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        justify-content: center ;
+        align-items: flex-start;
+        background-color: var(--bg-surface);
+        width: 400px;
+        height: 400Px;
+        padding-inline: 12px;
+
+        #task-title {
+            width: 100%;
+            height: 44px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            padding: 4px;
+            margin-bottom: 8px;
+        }
+        textarea {
+            width: 100%;
+            border-radius: 8px;
+            height: 120px;
+            padding: 4px;
+            border: 2px solid var(--border);
+        }
+
+        button {
+            align-self: flex-end;
+            justify-self: flex-end;
+            height: 44px;
+            width: 100px;
+            padding: 8px 12px;
+            background-color: var(--primary);
+            color: var(--bg-surface);
+            border-radius: 12px;
+            border: none;
+            transition: 0.4s ease;
+        }
+        button:hover {
+            background-color: var(--bg-page);
+            color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 2px 2px 5px 2px gray;
+        }
+    }
+}
+
+.progress {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+
+    .task-remaining, .task-progress {
+        height: 48px;
+        background-color: var(--bg-page);
+        border-radius: 8px;
+        padding-inline: 10px;
+        border: 1px solid var(--border);
+        padding-top: 10px;
+        width: 100%;
+
+        progress {
+            width: 100%;
+        }
+    }
+}
+
+#priority-flex {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    #priority {
+        display: flex;
+        gap: 4px;
+        div {
+            border: 2px solid var(--border);
+            padding: 4px 8px;
+            width: auto;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    }
+}
+
