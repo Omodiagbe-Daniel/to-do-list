@@ -127,18 +127,68 @@ function updateProgress() {
 
 function createTaskCard(task) {
     const newTaskContainer = document.createElement("div");
+    newTaskContainer.id = "new-task-card"
     const newTask = document.createElement("div");
+    newTask.id = "new-task";
     const newTaskText = document.createElement("div");
     const check = document.createElement("input");
     check.type = "checkbox";
     check.id = "checkbox-" + task.id;
+    check.addEventListener("change", () => {
+        task.remarks = check.checked ? "completed" : "pending";
+
+        localStorage.setItem("tasks", JSON.stringify(taskStorage));
+
+        updateProgress();
+    });
     const taskNewTitle = document.createElement("p");
     taskNewTitle.textContent = task.title;
-    const priorityNewText = document.createElement("p");
-    priorityNewText.textContent = task.priority;
-    newTaskText.append(priorityNewText);
+    const taskCompletionDate = document.createElement("p");
+    taskCompletionDate.textContent = task.date;
+    const priorityNewText = document.createElement("div");
+    priorityNewText.textContent = task.priority.toUpperCase().trim();
+    if (priorityNewText.textContent === "HIGH" ) {
+        Object.assign(priorityNewText.style, {
+            backgroundColor: "darkblue",
+            padding: "4px",
+            textAlign: "center",
+            color: "white",
+            borderRadius: "4px"
+        })
+    }
+    else if (priorityNewText.textContent === "MEDIUM") {
+        Object.assign(priorityNewText.style, {
+            backgroundColor: "blue",
+            padding: "4px",
+            textAlign: "center",
+            borderRadius: "4px",
+            color: "white"
+        })
+    }
+    else {
+        Object.assign(priorityNewText.style, {
+            backgroundColor: "lightblue",
+            padding: "4px",
+            textAlign: "center",
+            borderRadius: "4px",
+            color: "white"
+        })
+    }
+    const more = document.createElement("div");
+    const moreIcon = document.createElement("img");
+    moreIcon.src = "./icon.svg";
+    Object.assign(moreIcon.style, {
+        width: "30px",
+        height: "30px",
+        cursor: "pointer"
+    })
+    const textAndMore = document.createElement("div");
+    textAndMore.id = "text-and-more";
+    more.append(moreIcon);
+    newTaskText.append(priorityNewText, taskCompletionDate);
+    textAndMore.append(newTaskText, more)
     newTask.append(check,taskNewTitle);
-    newTaskContainer.append(newTask, newTaskText);
+    newTaskContainer.append(newTask, textAndMore);
     dashboardBody.append(newTaskContainer);
 }
 
@@ -210,7 +260,7 @@ function addTask() {
                 backgroundColor: rootStyles.getPropertyValue("--primary").trim(),
                 color: rootStyles.getPropertyValue("--bg-page").trim()
             })
-            selectedPriority = priority.querySelector("label").textContent;
+            selectedPriority = priority.textContent;
         })
     })
 
@@ -233,13 +283,11 @@ function addTask() {
 
     })
 }
-
 getStartedPageBtn.forEach(btn => {
     btn.addEventListener("click", () => {
         homePage.classList.add("hidden");
         getStartedPage.classList.remove("hidden");
         logInPage.classList.add("hidden");
-
     })
 })
 
@@ -271,5 +319,4 @@ addNewTaskBtn.addEventListener("click", () => {
 });
 
 // addNewTaskBtn.addEventListener("click", addTask);
-
 

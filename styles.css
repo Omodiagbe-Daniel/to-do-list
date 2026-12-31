@@ -832,3 +832,28 @@ dialog {
     }
 }
 
+#new-task-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    
+    #new-task {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+    }
+
+    #text-and-more {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
